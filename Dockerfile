@@ -8,4 +8,4 @@ COPY . .
 
 RUN pip install -r requirements.txt
 
-CMD ["python", "app.py"]
+CMD ["gunicorn", "-b", "0.0.0.0:3000", "app:app"]
