@@ -85,7 +85,25 @@ def run():
     except Exception as e:
         return jsonify({"error": str(e)})
 
+"input": input_data,
+                        "error": str(e),
+                        "ok": False
+                    })
 
+            os.remove(cpp_file)
+            os.remove(exe_file)
+
+        else:
+            return jsonify({"error": "Unsupported language"})
+
+        return jsonify({
+            "results": results
+        })
+
+    except Exception as e:
+        return jsonify({
+            "error": str(e)
+        })
 # health check
 @app.route("/")
 def home():
